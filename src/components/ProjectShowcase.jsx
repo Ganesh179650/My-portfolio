@@ -59,31 +59,32 @@ const projects = [
 
 const ProjectShowcase = () => {
   const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
+    triggerOnce: false,
+    threshold: 0.01,
+    rootMargin: "150px 0px 150px 0px"
   })
 
   return (
     <section id="projects" className="relative py-24 px-6 overflow-hidden bg-clay-grad-1">
-      {/* Decorative background spheres */}
-      <div className="absolute top-20 right-10 w-20 h-20 rounded-full bg-accent-primary/20 animate-clay-float" style={{ animationDelay: '0.8s' }} />
-      <div className="absolute bottom-10 left-10 w-16 h-16 rounded-full bg-accent-secondary/15 animate-clay-float" style={{ animationDelay: '1.8s' }} />
+      {/* Telemetry background indicator LEDs */}
+      <div className="absolute top-20 right-10 w-2.5 h-2.5 rounded-full bg-accent-primary animate-ping" style={{ animationDelay: '0.8s' }} />
+      <div className="absolute bottom-10 left-10 w-2 h-2 rounded-full bg-accent-secondary animate-ping" style={{ animationDelay: '1.8s' }} />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Heading */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={inView ? { duration: 0.6 } : { duration: 1.2, ease: 'easeOut' }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-md">
             Projects
           </h2>
-          <div className="w-24 h-2 bg-accent-secondary rounded-full mx-auto mt-4 shadow-[0_0_10px_rgba(124,58,237,0.5)]" />
-          <p className="text-text-secondary text-lg mt-4 max-w-xl mx-auto">
-            Sculpted digital interfaces built with cutting-edge IoT and Web technologies.
+          <div className="w-24 h-2 bg-accent-secondary rounded mx-auto mt-4 shadow-[0_0_10px_rgba(255,138,0,0.5)]" />
+          <p className="text-text-secondary text-lg mt-4 max-w-xl mx-auto font-mono">
+
           </p>
         </motion.div>
 

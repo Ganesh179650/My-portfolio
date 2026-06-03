@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { useInView } from 'react-intersection-observer'
 import { ExternalLink, Github } from 'lucide-react'
 import '../styles/morphisms.css'
 
@@ -219,6 +220,17 @@ function SproutToy() {
 
 const ProjectCard = ({ project, index }) => {
   const cardRef = useRef(null)
+  const [inViewRef, inView] = useInView({
+    triggerOnce: false,
+    threshold: 0.01,
+    rootMargin: "150px 0px 150px 0px"
+  })
+  
+  // Combine refs
+  const setRefs = (node) => {
+    cardRef.current = node
+    inViewRef(node)
+  }
   
   // Mouse position state for 3D tilt
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
@@ -252,17 +264,36 @@ const ProjectCard = ({ project, index }) => {
     }
   }
 
+  const getInitialDirection = () => {
+    switch (index % 5) {
+      case 0:
+        return { opacity: 0, x: -120, y: 0 }
+      case 1:
+        return { opacity: 0, x: 0, y: -120 }
+      case 2:
+        return { opacity: 0, x: 120, y: 0 }
+      case 3:
+        return { opacity: 0, x: -120, y: 120 }
+      case 4:
+        return { opacity: 0, x: 120, y: 120 }
+      default:
+        return { opacity: 0, y: 120 }
+    }
+  }
+
   return (
     <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
+      ref={setRefs}
+      initial={getInitialDirection()}
+      animate={inView ? { opacity: 1, x: 0, y: 0 } : getInitialDirection()}
+      transition={inView
+        ? { duration: 0.8, delay: index * 0.08, type: 'spring', damping: 20, stiffness: 65 }
+        : { duration: 1.5, ease: 'easeOut' }
+      }
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className={`clay-card ${project.clayClass} p-8 flex flex-col justify-between relative overflow-hidden`}
+      className={`clay-card ${project.clayClass} p-8 flex flex-col justify-between relative`}
       style={{
         transformStyle: 'preserve-3d',
         transform: hovered 
@@ -278,7 +309,7 @@ const ProjectCard = ({ project, index }) => {
       {/* Header with floating 3D Clay Toy */}
       <div className="flex justify-between items-start gap-4 mb-6">
         <div>
-          <span className="text-white/70 text-xs font-bold uppercase tracking-wider bg-black/15 px-3 py-1.5 rounded-full shadow-inner">
+          <span className="text-white/70 text-xs font-bold font-mono uppercase tracking-wider bg-black/35 px-3 py-1.5 rounded border border-white/5 shadow-inner">
             {project.date}
           </span>
           <h3 className="text-2xl font-bold text-white tracking-tight mt-3">
@@ -286,7 +317,7 @@ const ProjectCard = ({ project, index }) => {
           </h3>
         </div>
         {/* Floating 3D Icon */}
-        <div className="flex-shrink-0 bg-white/10 p-2.5 rounded-[22px] shadow-inner backdrop-blur-sm">
+        <div className="flex-shrink-0 bg-[#2A3138] border border-white/5 p-2.5 rounded shadow-inner backdrop-blur-sm">
           {getIcon()}
         </div>
       </div>
@@ -301,7 +332,7 @@ const ProjectCard = ({ project, index }) => {
         {project.techStack.map((tech, i) => (
           <span
             key={i}
-            className="px-3.5 py-1.5 bg-white/20 rounded-full text-xs font-semibold text-white tracking-wide shadow-inner backdrop-blur-sm"
+            className="px-3.5 py-1.5 bg-[#1E2328] border border-white/5 rounded-sm text-xs font-mono font-semibold text-text-secondary tracking-wide shadow-inner"
           >
             {tech}
           </span>
@@ -315,7 +346,7 @@ const ProjectCard = ({ project, index }) => {
             href={project.githubLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-white hover:text-white/80 font-semibold text-sm transition-all"
+            className="flex items-center gap-2 text-white hover:text-accent-primary font-semibold text-sm transition-all font-mono uppercase tracking-wider"
           >
             <Github size={18} />
             Code
@@ -326,7 +357,7 @@ const ProjectCard = ({ project, index }) => {
             href={project.liveLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white text-slate-900 px-4 py-2 rounded-full font-bold text-xs shadow-[0_4px_10px_rgba(0,0,0,0.15)] hover:bg-slate-50 transition-all ml-auto"
+            className="flex items-center gap-2 bg-[#00B4FF] text-[#1E2328] px-4 py-2 rounded font-mono font-bold text-xs uppercase tracking-wider shadow-[0_2px_4px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.35)] hover:bg-[#1cbaff] transition-all ml-auto"
           >
             <ExternalLink size={14} />
             Demo

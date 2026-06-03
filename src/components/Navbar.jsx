@@ -79,7 +79,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-white bg-[#1b2745] p-2.5 rounded-[15px] shadow-md border border-white/5"
+            className="md:hidden text-white bg-[#2A3138] p-2.5 rounded shadow-md border border-white/5"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -95,7 +95,7 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0, height: 'auto' }}
               exit={{ opacity: 0, y: -20, height: 0 }}
               transition={{ duration: 0.4, type: 'spring' }}
-              className="md:hidden mt-4 bg-[#131c31] rounded-[24px] shadow-2xl p-6 border border-white/5"
+              className="md:hidden mt-4 bg-[#2A3138] rounded-md shadow-2xl p-6 border border-white/5"
             >
               <div className="flex flex-col space-y-4">
                 {navLinks.map((link) => (

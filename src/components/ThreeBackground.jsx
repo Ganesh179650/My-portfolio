@@ -20,73 +20,92 @@ function FloatGroup({ children, speed = 1, floatIntensity = 1, rotationSpeed = 1
   return <group ref={groupRef} {...props}>{children}</group>
 }
 
-// 1. Clay Planet (Sphere with torus ring)
-function ClayPlanet({ position, color, size = 1.2 }) {
+// 1. Radar Sensor Dome / Glass telemetry probe
+function GlassTelemetryProbe({ position, size = 1.2 }) {
   return (
     <FloatGroup position={position} speed={0.8} floatIntensity={1.2} rotationSpeed={0.6}>
-      {/* Planet Body */}
+      {/* Telemetry Core (Glowing Signal Center) */}
+      <mesh castShadow>
+        <sphereGeometry args={[size * 0.5, 16, 16]} />
+        <meshBasicMaterial color="#FF8A00" />
+      </mesh>
+
+      {/* Outer Glass Sphere Dome */}
       <mesh castShadow receiveShadow>
         <sphereGeometry args={[size, 32, 32]} />
         <meshPhysicalMaterial
-          color={color}
-          roughness={0.7}
+          color="#00B4FF"
+          roughness={0.05}
           metalness={0.1}
-          clearcoat={0.3}
-          clearcoatRoughness={0.4}
-          reflectivity={0.4}
-          transmission={0.1}
+          clearcoat={1.0}
+          clearcoatRoughness={0.0}
+          reflectivity={1.0}
+          transmission={0.9}
+          ior={1.5}
+          thickness={1.5}
         />
       </mesh>
-      {/* Planet Ring */}
-      <mesh rotation={[Math.PI / 3, Math.PI / 6, 0]}>
-        <torusGeometry args={[size * 1.6, 0.12, 16, 100]} />
+
+      {/* Machined Metal Antenna Ring */}
+      <mesh rotation={[Math.PI / 3, Math.PI / 6, 0]} castShadow>
+        <torusGeometry args={[size * 1.5, 0.08, 16, 100]} />
         <meshPhysicalMaterial
-          color="#00d9ff"
-          roughness={0.8}
-          metalness={0.0}
-          clearcoat={0.2}
+          color="#C7CDD5"
+          roughness={0.15}
+          metalness={0.95}
+          clearcoat={0.8}
         />
       </mesh>
     </FloatGroup>
   )
 }
 
-// 2. Toy ESP32 Microcontroller Box
+// 2. Hardware ESP32 Microcontroller Box (Real FR4 board, gold tracks and metal casing)
 function ESP32Chip({ position }) {
   return (
     <FloatGroup position={position} speed={1.2} floatIntensity={0.8} rotationSpeed={1}>
-      {/* Main Board */}
+      {/* Main Board Base: Green FR4 Fibreglass Circuit Board */}
       <mesh castShadow receiveShadow>
-        <boxGeometry args={[2, 0.2, 1.4]} />
+        <boxGeometry args={[2, 0.1, 1.4]} />
         <meshPhysicalMaterial
-          color="#1b2745"
-          roughness={0.8}
+          color="#043c22"
+          roughness={0.4}
           metalness={0.1}
-          clearcoat={0.2}
-        />
-      </mesh>
-      {/* Metal Shield (silver/cyan clay) */}
-      <mesh position={[0, 0.15, 0]} castShadow>
-        <boxGeometry args={[0.9, 0.12, 0.9]} />
-        <meshPhysicalMaterial
-          color="#22d3ee"
-          roughness={0.5}
-          metalness={0.4}
           clearcoat={0.6}
         />
       </mesh>
-      {/* Small Pins on sides (gold/yellow clay beads) */}
+
+      {/* Metal RF Shielding Can (Brushed Steel Casing) */}
+      <mesh position={[0, 0.1, 0]} castShadow>
+        <boxGeometry args={[0.9, 0.12, 0.9]} />
+        <meshPhysicalMaterial
+          color="#C7CDD5"
+          roughness={0.18}
+          metalness={0.9}
+          clearcoat={0.7}
+        />
+      </mesh>
+
+      {/* Gold Connectors and Solder Pads */}
       {[-0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8].map((z, idx) => (
         <group key={idx}>
-          {/* Left Pins */}
+          {/* Left Side Gold Pins */}
           <mesh position={[-1.05, 0, z]}>
-            <boxGeometry args={[0.15, 0.1, 0.1]} />
-            <meshPhysicalMaterial color="#f59e0b" roughness={0.6} />
+            <boxGeometry args={[0.15, 0.06, 0.08]} />
+            <meshPhysicalMaterial
+              color="#FF8A00"
+              roughness={0.1}
+              metalness={1.0}
+            />
           </mesh>
-          {/* Right Pins */}
+          {/* Right Side Gold Pins */}
           <mesh position={[1.05, 0, z]}>
-            <boxGeometry args={[0.15, 0.1, 0.1]} />
-            <meshPhysicalMaterial color="#f59e0b" roughness={0.6} />
+            <boxGeometry args={[0.15, 0.06, 0.08]} />
+            <meshPhysicalMaterial
+              color="#FF8A00"
+              roughness={0.1}
+              metalness={1.0}
+            />
           </mesh>
         </group>
       ))}
@@ -94,7 +113,7 @@ function ESP32Chip({ position }) {
   )
 }
 
-// 3. IoT Connected Nodes
+// 3. IoT Connected Nodes (Industrial Telemetry Nodes)
 function ConnectedNodes({ position }) {
   const count = 5
   const points = useMemo(() => {
@@ -116,20 +135,22 @@ function ConnectedNodes({ position }) {
 
   return (
     <FloatGroup position={position} speed={0.6} floatIntensity={1.5} rotationSpeed={0.4}>
-      {/* Nodes */}
+      {/* Nodes: Signal Green and Electric Blue glowing telemetry glass bulbs */}
       {points.map((pt, idx) => (
         <mesh key={idx} position={pt} castShadow>
           <sphereGeometry args={[0.22, 16, 16]} />
           <meshPhysicalMaterial
-            color={idx % 2 === 0 ? "#00d9ff" : "#7c3aed"}
-            roughness={0.7}
-            clearcoat={0.3}
+            color={idx % 2 === 0 ? "#00B4FF" : "#00D26A"}
+            roughness={0.1}
+            metalness={0.2}
+            clearcoat={1.0}
+            transmission={0.6}
           />
         </mesh>
       ))}
       {/* Connections (Lines) */}
       <line geometry={lineGeometry}>
-        <lineBasicMaterial color="#22d3ee" transparent opacity={0.3} linewidth={2} />
+        <lineBasicMaterial color="#00B4FF" transparent opacity={0.4} linewidth={2} />
       </line>
     </FloatGroup>
   )
@@ -158,40 +179,35 @@ function ThreeBackground() {
         shadows
       >
         <SceneController />
-        
-        {/* Lights for Soft Clay Look */}
-        <ambientLight intensity={1.5} />
-        
-        {/* Colorful Key Lights */}
+
+        {/* Lights for Industrial Workstation Studio Setup */}
+        <ambientLight intensity={0.8} />
+
+        {/* Colorful Spotlights and Rim Highlights */}
         <pointLight
           position={[10, 10, 10]}
-          intensity={1.8}
-          color="#00d9ff"
+          intensity={2.5}
+          color="#00B4FF"
           castShadow
         />
         <pointLight
           position={[-10, -5, -5]}
-          intensity={1.2}
-          color="#7c3aed"
+          intensity={1.5}
+          color="#FF8A00"
         />
         <directionalLight
           position={[0, 8, 4]}
-          intensity={1.0}
-          color="#ffffff"
+          intensity={1.5}
+          color="#F5F7FA"
+          castShadow
         />
 
-        {/* Floating Clay Artifacts */}
-        <ClayPlanet position={[-4.5, 2, -3]} color="#7c3aed" size={1.1} />
-        <ClayPlanet position={[5, -1.8, -4]} color="#ff007f" size={0.9} />
-        
-        {/* Central Left IoT Chip */}
-        <ESP32Chip position={[-3.8, -1.8, -1]} />
-        
-        {/* Floating Connected Nodes Group */}
-        <ConnectedNodes position={[4, 2, -2]} />
 
-        {/* Small Ambient Stars / Particles in background */}
-        <Stars radius={100} depth={50} count={600} factor={4} saturation={0.5} fade speed={1.5} />
+
+
+
+        {/* Technical Starfield / Laboratory telemetry points */}
+        <Stars radius={100} depth={50} count={400} factor={3} saturation={0.7} fade speed={1} />
       </Canvas>
     </div>
   )

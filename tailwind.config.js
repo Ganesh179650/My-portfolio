@@ -7,28 +7,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0f172a',
-        'bg-darkest': '#0f172a',
-        'bg-dark': '#131c31',
-        'bg-medium': '#1b2745',
+        background: '#1E2328',
+        'bg-darkest': '#1E2328',
+        'bg-dark': '#2A3138',
+        'bg-medium': '#3C434C',
         accent: {
-          primary: '#00d9ff',
-          secondary: '#7c3aed',
-          highlight: '#22d3ee',
+          primary: '#00B4FF',     /* Electric Blue */
+          secondary: '#FF8A00',   /* Warning Orange */
+          highlight: '#00D26A',   /* Signal Green */
         },
         text: {
-          primary: '#ffffff',
-          secondary: '#94a3b8',
+          primary: '#F5F7FA',     /* Soft White */
+          secondary: '#C7CDD5',   /* Aluminum Gray */
         }
       },
       boxShadow: {
-        'clay-outer': '0 20px 40px rgba(0,0,0,0.25)',
-        'clay-inner': 'inset 4px 4px 10px rgba(255,255,255,0.08)',
-        'clay-depth': '0 8px 20px rgba(0,0,0,0.15)',
+        'skeuo-outer': '0 15px 30px rgba(0,0,0,0.5)',
+        'skeuo-inner': 'inset 0 1px 0 rgba(255,255,255,0.15)',
       },
       borderRadius: {
-        'clay-card': '40px',
-        'clay-board': '50px',
+        'skeuo-card': '8px',
+        'skeuo-board': '12px',
       }
     },
   },
