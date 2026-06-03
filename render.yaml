@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: portfolio-3d
+    env: node
+    buildCommand: npm run build
+    publishDirectory: dist
+    nodeVersion: 18
+    envVars:
+      - key: NODE_ENV
+        value: production
