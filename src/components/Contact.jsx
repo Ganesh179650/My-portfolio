@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Mail, Phone, Github, MapPin } from 'lucide-react'
+import { Mail, Phone, Github } from 'lucide-react'
 import '../styles/morphisms.css'
 
 const Contact = () => {
@@ -27,14 +27,17 @@ const Contact = () => {
       icon: <Github size={24} />,
       label: 'GitHub',
       value: 'github.com/Ganesh179650',
-      link: 'https://github.com/Ganesh179650/',
+      link: 'https://github.com/Ganesh179650',
     },
-    
   ]
 
   return (
-    <section id="contact" className="relative py-20 px-4 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+    <section id="contact" className="relative py-24 px-6 overflow-hidden bg-clay-grad-1">
+      {/* Background Spheres */}
+      <div className="absolute top-1/4 left-1/4 w-12 h-12 rounded-full bg-accent-primary/20 animate-clay-float" style={{ animationDelay: '0.6s' }} />
+      <div className="absolute bottom-1/4 right-1/4 w-16 h-16 rounded-full bg-accent-secondary/20 animate-clay-float" style={{ animationDelay: '1.6s' }} />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Heading */}
         <motion.div
           ref={ref}
@@ -43,44 +46,38 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="neo-text text-4xl md:text-5xl font-bold mb-4 border-4 border-black bg-white p-4 inline-block">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-md">
             Get In Touch
           </h2>
+          <div className="w-24 h-2 bg-accent-primary rounded-full mx-auto mt-4 shadow-[0_0_10px_rgba(0,217,255,0.5)]" />
           <p className="text-text-secondary text-lg mt-4">
-            Have a project in mind? Let's work together to build something amazing.
+            Let's connect and build something sculpted and smart together.
           </p>
         </motion.div>
 
-        <div className="max-w-2xl mx-auto">
-          {/* Contact Information Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-4"
-          >
-            {contactInfo.map((info, index) => (
-              <motion.a
-                key={index}
-                href={info.link}
-                target={info.link?.startsWith('http') ? '_blank' : undefined}
-                rel={info.link?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="glassmorphism glassmorphism-hover p-6 rounded-xl flex items-center gap-4 block"
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                whileHover={{ scale: 1.02 }}
-              >
-                <div className="w-12 h-12 rounded-full bg-accent-primary/20 flex items-center justify-center text-accent-primary">
-                  {info.icon}
-                </div>
-                <div>
-                  <p className="text-text-secondary text-sm">{info.label}</p>
-                  <p className="text-white font-medium">{info.value}</p>
-                </div>
-              </motion.a>
-            ))}
-          </motion.div>
+        {/* 3-Column Clay Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch justify-center">
+          {contactInfo.map((info, index) => (
+            <motion.a
+              key={index}
+              href={info.link}
+              target={info.link.startsWith('http') ? '_blank' : undefined}
+              rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+              whileHover={{ scale: 1.05, y: -6 }}
+              className="clay-card p-8 flex flex-col items-center text-center gap-5 w-full bg-[#1b2745] hover:shadow-2xl"
+            >
+              <div className="w-16 h-16 rounded-[22px] bg-accent-primary/15 flex items-center justify-center text-accent-primary flex-shrink-0 shadow-inner">
+                {info.icon}
+              </div>
+              <div className="min-w-0 flex flex-col items-center">
+                <p className="text-text-secondary text-xs font-bold uppercase tracking-wider">{info.label}</p>
+                <p className="text-white text-base md:text-lg font-bold break-all mt-1">{info.value}</p>
+              </div>
+            </motion.a>
+          ))}
         </div>
       </div>
     </section>

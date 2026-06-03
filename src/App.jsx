@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import ProjectShowcase from './components/ProjectShowcase'
 import SkillsBoard from './components/SkillsBoard'
+import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import './styles/morphisms.css'
@@ -17,6 +18,7 @@ function App() {
       <About />
       <ProjectShowcase />
       <SkillsBoard />
+      <Certifications />
       <Contact />
       <Footer />
     </div>
