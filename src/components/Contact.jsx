@@ -2,98 +2,106 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Mail, Phone, Github } from 'lucide-react'
-import '../styles/morphisms.css'
 
 const Contact = () => {
   const [ref, inView] = useInView({
     triggerOnce: false,
-    threshold: 0.01,
-    rootMargin: "150px 0px 150px 0px"
+    threshold: 0.1,
   })
 
-  const contactInfo = [
+  const contactDetails = [
     {
       icon: <Mail size={24} />,
-      label: 'Email',
+      label: 'EMAIL ROUTE',
       value: 'gr179650@gmail.com',
       link: 'mailto:gr179650@gmail.com',
+      color: 'rgba(56, 189, 248, 0.25)', // Cyan glow
+      hoverBorder: 'group-hover:border-[#38bdf8]/30',
+      iconColor: 'text-[#38bdf8]'
     },
     {
       icon: <Phone size={24} />,
-      label: 'Phone',
+      label: 'PHONE PORTAL',
       value: '+91 9949411053',
       link: 'tel:+919949411053',
+      color: 'rgba(74, 222, 128, 0.25)', // Green glow
+      hoverBorder: 'group-hover:border-[#4ade80]/30',
+      iconColor: 'text-[#4ade80]'
     },
     {
       icon: <Github size={24} />,
-      label: 'GitHub',
+      label: 'GITHUB CONSOLE',
       value: 'github.com/Ganesh179650',
       link: 'https://github.com/Ganesh179650',
+      color: 'rgba(244, 114, 182, 0.25)', // Pink glow
+      hoverBorder: 'group-hover:border-[#f472b6]/30',
+      iconColor: 'text-[#f472b6]'
     },
   ]
 
   return (
-    <section id="contact" className="relative py-24 px-6 overflow-hidden bg-clay-grad-1">
-      {/* Background Spheres */}
-      <div className="absolute top-1/4 left-1/4 w-12 h-12 rounded-full bg-accent-primary/20 animate-clay-float" style={{ animationDelay: '0.6s' }} />
-      <div className="absolute bottom-1/4 right-1/4 w-16 h-16 rounded-full bg-accent-secondary/20 animate-clay-float" style={{ animationDelay: '1.6s' }} />
+    <section id="contact" ref={ref} className="relative py-32 px-6 bg-[#050508] border-t border-white/5 overflow-hidden">
+      {/* Background atmospheric blurs */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent-purple/3 blur-[140px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section Heading */}
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={inView ? { duration: 0.6 } : { duration: 1.2, ease: 'easeOut' }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-md">
-            Get In Touch
-          </h2>
-          <div className="w-24 h-2 bg-accent-primary rounded mx-auto mt-4 shadow-[0_0_10px_rgba(0,180,255,0.5)]" />
-          <p className="text-text-secondary text-lg mt-4 font-mono">
-            // TELEMETRY_COMMUNICATION_LINK
-          </p>
-        </motion.div>
-
-        {/* 3-Column Clay Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch justify-center">
-          {contactInfo.map((info, index) => {
-            const getContactInitialDirection = (idx) => {
-              switch (idx % 3) {
-                case 0: return { opacity: 0, x: -120, y: 0 }
-                case 1: return { opacity: 0, x: 0, y: 120 }
-                case 2: return { opacity: 0, x: 120, y: 0 }
-                default: return { opacity: 0, y: 120 }
-              }
-            }
-
-            return (
-              <motion.a
-                key={index}
-                href={info.link}
-                target={info.link.startsWith('http') ? '_blank' : undefined}
-                rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                initial={getContactInitialDirection(index)}
-                animate={inView ? { opacity: 1, x: 0, y: 0 } : getContactInitialDirection(index)}
-                transition={inView
-                  ? { duration: 0.8, delay: index * 0.1, type: 'spring', damping: 20, stiffness: 65 }
-                  : { duration: 1.5, ease: 'easeOut' }
-                }
-                whileHover={{ scale: 1.05, y: -6 }}
-                className="clay-card p-8 flex flex-col items-center text-center gap-5 w-full hover:shadow-2xl"
-              >
-                <div className="w-16 h-16 rounded bg-[#2A3138] border border-white/5 flex items-center justify-center text-accent-primary flex-shrink-0 shadow-inner">
-                  {info.icon}
-                </div>
-                <div className="min-w-0 flex flex-col items-center">
-                  <p className="text-text-secondary text-xs font-bold uppercase tracking-wider">{info.label}</p>
-                  <p className="text-white text-base md:text-lg font-bold break-all mt-1">{info.value}</p>
-                </div>
-              </motion.a>
-            )
-          })}
+        
+        {/* Large Statement Heading */}
+        <div className="overflow-hidden mb-16 select-none text-center">
+          <motion.h2
+            initial={{ y: 50, opacity: 0 }}
+            animate={inView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="text-4xl sm:text-6xl md:text-7xl lg:text-[6.5vw] font-display font-extrabold leading-none tracking-tighter text-white uppercase"
+          >
+            LET'S <span className="bg-gradient-to-r from-accent-primary via-accent-cyan to-accent-pink bg-clip-text text-transparent">BUILD.</span>
+          </motion.h2>
         </div>
+
+        {/* 3-Column Direct Contact Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          {contactDetails.map((detail, idx) => (
+            <motion.a
+              key={idx}
+              href={detail.link}
+              target={detail.link.startsWith('http') ? '_blank' : undefined}
+              rel={detail.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: idx * 0.1, ease: 'easeOut' }}
+              whileHover={{ y: -6, scale: 1.02 }}
+              className={`glass-card p-8 border border-white/5 flex flex-col justify-between items-center text-center group relative overflow-hidden transition-all duration-300 hover:shadow-2xl`}
+              style={{
+                boxShadow: `0 15px 30px rgba(0, 0, 0, 0.4)`
+              }}
+            >
+              {/* Radial glow background on card hover */}
+              <div
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none blur-3xl"
+                style={{ backgroundColor: detail.color }}
+              />
+
+              {/* Icon Container */}
+              <div className={`p-4 bg-white/5 rounded-2xl ${detail.iconColor} border border-white/10 group-hover:scale-110 transition-transform duration-350 z-10`}>
+                {detail.icon}
+              </div>
+
+              {/* Label & Details */}
+              <div className="mt-8 space-y-2 z-10">
+                <span className="text-[9px] font-mono tracking-widest text-text-muted uppercase block">
+                  {detail.label}
+                </span>
+                <span className="text-base font-bold text-white tracking-wide group-hover:text-accent-primary transition-colors block break-all">
+                  {detail.value}
+                </span>
+              </div>
+
+              {/* Gloss Sheen strip */}
+              <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/2 to-transparent pointer-events-none" />
+            </motion.a>
+          ))}
+        </div>
+
       </div>
     </section>
   )

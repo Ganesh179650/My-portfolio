@@ -1,68 +1,66 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Github, Mail } from 'lucide-react'
-import '../styles/morphisms.css'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
 
+  const techStack = [
+    'React & Vite',
+    'Three.js (Fiber)',
+    'GSAP & ScrollTrigger',
+    'Tailwind CSS',
+    'Framer Motion',
+    'Lenis Scroll'
+  ]
+
   return (
-    <footer className="bg-[#0f172a] border-t border-white/5 py-12 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+    <footer className="bg-[#050508] border-t border-white/5 py-16 px-6 relative z-10">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-12">
 
-          {/* Copyright Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.8, type: 'spring', damping: 20, stiffness: 65 }}
-            className="text-center md:text-left"
-          >
-            <p className="text-white text-lg font-bold">
-              Peddireddy Ganesh Reddy
+        {/* Branding & Subtext */}
+        <div className="text-center md:text-left space-y-4">
+          <div>
+            <h3 className="text-lg font-display font-extrabold text-white tracking-widest uppercase">
+              PEDDIREDDY GANESH REDDY
+            </h3>
+            <p className="text-[10px] font-mono tracking-widest text-[#38bdf8] uppercase mt-1">
+              IoT Engineer | Computer Vision Developer | Full Stack Developer
             </p>
-            <p className="text-text-secondary text-sm mt-1">
-              © {currentYear} All rights reserved.
-            </p>
-          </motion.div>
+          </div>
+          <p className="text-text-muted text-[11px] font-mono">
+            © {currentYear} ALL RIGHTS RESERVED BY PEDDIREDDY GANESH REDDY .
+          </p>
+        </div>
 
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.8, type: 'spring', damping: 20, stiffness: 65 }}
-            className="flex gap-5"
-          >
+
+
+        {/* Social Portals */}
+        <div className="flex flex-col items-center md:items-end gap-4">
+          <span className="text-[9px] font-mono tracking-widest text-text-secondary uppercase"></span>
+          <div className="flex gap-4">
             <motion.a
               href="https://github.com/Ganesh179650/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-12 h-12 rounded bg-[#2A3138] border border-white/5 flex items-center justify-center text-white hover:text-accent-primary transition-colors shadow-md hover:shadow-lg"
-              whileHover={{ scale: 1.1, y: -4 }}
-              whileTap={{ scale: 0.9 }}
-              style={{
-                boxShadow: '0 6px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1)'
-              }}
+              className="w-10 h-10 rounded-full bg-white/5 hover:bg-accent-cyan/10 hover:text-accent-cyan text-white flex items-center justify-center transition-all border border-white/10"
+              whileHover={{ y: -2, scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <Github size={20} />
+              <Github size={16} />
             </motion.a>
 
             <motion.a
               href="mailto:gr179650@gmail.com"
-              className="w-12 h-12 rounded bg-[#2A3138] border border-white/5 flex items-center justify-center text-white hover:text-accent-primary transition-colors shadow-md hover:shadow-lg"
-              whileHover={{ scale: 1.1, y: -4 }}
-              whileTap={{ scale: 0.9 }}
-              style={{
-                boxShadow: '0 6px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1)'
-              }}
+              className="w-10 h-10 rounded-full bg-white/5 hover:bg-accent-primary/10 hover:text-accent-primary text-white flex items-center justify-center transition-all border border-white/10"
+              whileHover={{ y: -2, scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <Mail size={20} />
+              <Mail size={16} />
             </motion.a>
-          </motion.div>
-
+          </div>
         </div>
+
       </div>
     </footer>
   )

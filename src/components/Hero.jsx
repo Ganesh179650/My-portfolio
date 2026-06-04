@@ -1,121 +1,121 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useInView } from 'react-intersection-observer'
 import ThreeBackground from './ThreeBackground'
-import '../styles/morphisms.css'
+import Marquee from './Marquee'
 
 const Hero = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  })
+  const [scrollOpacity, setScrollOpacity] = useState(1)
 
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY
+      const fadeThreshold = window.innerHeight * 0.5
+      if (scrollY < fadeThreshold) {
+        setScrollOpacity(1 - scrollY / fadeThreshold)
+      } else {
+        setScrollOpacity(0)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+
+
+  // Heading character split animation
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.08,
+        delayChildren: 0.3,
+      },
+    },
   }
 
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  const wordVariants = {
+    hidden: { y: 100, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1], // Expo-like easing
+      },
+    },
   }
 
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-clay-grad-1 py-20">
-      {/* 3D Toy Clay Background Scene */}
+    <div className="relative bg-[#050508] overflow-hidden flex flex-col justify-between">
+      {/* 3D WebGL Canvas */}
       <ThreeBackground />
-      
-      {/* Hero Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
-        {/* Soft Sculpted Profile Frame */}
+
+      {/* Hero Section Container */}
+      <section className="relative z-10 w-full min-h-[calc(100vh-60px)] flex flex-col justify-center items-center px-6 py-20 text-center">
+        {/* Subtle Tech Badge */}
         <motion.div
-          initial={{ opacity: 0, y: -150, rotate: -15 }}
-          animate={inView ? { opacity: 1, y: 0, rotate: 0 } : { opacity: 0, y: -150, rotate: -15 }}
-          transition={inView 
-            ? { duration: 1.2, type: 'spring', damping: 15, stiffness: 60 }
-            : { duration: 1.5, ease: 'easeOut' }
-          }
-          className="mb-8 p-3 clay-profile-frame animate-clay-float"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }}
+          className="px-4 py-1.5 mb-6 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-[10px] md:text-xs font-mono tracking-widest text-[#38bdf8] uppercase"
         >
-          <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-lg overflow-hidden border-2 border-accent-primary/20 shadow-inner">
-            <img
-              src="/gani.jpg"
-              alt="Peddireddy Ganesh Reddy"
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                // Failback to a placeholder if image doesn't exist
-                e.target.src = "https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Ganesh";
-              }}
-            />
+
+        </motion.div>
+
+        {/* Heading Text */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="flex flex-col items-center select-none"
+        >
+          <div className="overflow-hidden mb-1 md:mb-2">
+            <motion.h1
+              variants={wordVariants}
+              className="text-5xl sm:text-7xl md:text-8xl lg:text-[8.5vw] font-display font-extrabold leading-[0.9] tracking-tighter text-white"
+            >
+              PEDDIREDDY
+            </motion.h1>
+          </div>
+          <div className="overflow-hidden mb-8">
+            <motion.h1
+              variants={wordVariants}
+              className="text-5xl sm:text-7xl md:text-8xl lg:text-[8.5vw] font-display font-extrabold leading-[0.9] tracking-tighter bg-gradient-to-r from-accent-primary via-accent-cyan to-accent-pink bg-clip-text text-transparent"
+            >
+              GANESH REDDY
+            </motion.h1>
           </div>
         </motion.div>
 
-        {/* Large Name */}
-        <motion.h1
-          initial={{ opacity: 0, x: -120 }}
-          animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -120 }}
-          transition={inView
-            ? { duration: 1.0, delay: 0.1, type: 'spring', damping: 20, stiffness: 70 }
-            : { duration: 1.5, ease: 'easeOut' }
-          }
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-2 drop-shadow-lg"
+        {/* Description & Role */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.0, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-2xl text-center space-y-4"
         >
-          Peddireddy Ganesh Reddy
-        </motion.h1>
+          <h2 className="text-sm md:text-base font-mono font-semibold tracking-widest text-text-secondary">
+            IoT ENGINEER • COMPUTER VISION DEVELOPER • FULL STACK DEVELOPER
+          </h2>
+          <p className="text-text-secondary text-sm md:text-base leading-relaxed max-w-xl mx-auto">
+            Building intelligent systems that bridge the physical and digital worlds through IoT, AI, Embedded Systems, and Modern Web Technologies.
+          </p>
+        </motion.div>
 
-        {/* Title */}
-        <motion.h2
-          initial={{ opacity: 0, x: 120 }}
-          animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 120 }}
-          transition={inView
-            ? { duration: 1.0, delay: 0.2, type: 'spring', damping: 20, stiffness: 70 }
-            : { duration: 1.5, ease: 'easeOut' }
-          }
-          className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-accent-primary to-accent-highlight bg-clip-text text-transparent mb-6"
+        {/* Scroll down Indicator */}
+        <div
+          className="absolute bottom-16 flex flex-col items-center gap-2 pointer-events-none transition-opacity duration-300"
+          style={{ opacity: scrollOpacity }}
         >
-          IoT Engineer
-        </motion.h2>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 80 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
-          transition={inView
-            ? { duration: 1.0, delay: 0.3, type: 'spring', damping: 20, stiffness: 70 }
-            : { duration: 1.5, ease: 'easeOut' }
-          }
-          className="text-lg sm:text-xl text-text-secondary max-w-2xl mb-10 leading-relaxed"
-        >
-          Building Smart Systems, Computer Vision & Full Stack Applications
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto">
-          <motion.button
-            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-            animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 50, scale: 0.95 }}
-            transition={inView
-              ? { duration: 0.8, delay: 0.4, type: 'spring', damping: 18, stiffness: 80 }
-              : { duration: 1.2, ease: 'easeOut' }
-            }
-            onClick={scrollToProjects}
-            className="clay-btn clay-btn-primary text-lg w-full sm:w-auto"
-          >
-            Explore Projects
-          </motion.button>
-          <motion.button
-            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-            animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 50, scale: 0.95 }}
-            transition={inView
-              ? { duration: 0.8, delay: 0.5, type: 'spring', damping: 18, stiffness: 80 }
-              : { duration: 1.2, ease: 'easeOut' }
-            }
-            onClick={scrollToContact}
-            className="clay-btn clay-btn-secondary text-lg w-full sm:w-auto"
-          >
-            Contact Me
-          </motion.button>
+          <span className="text-[9px] font-mono tracking-widest text-text-muted">SCROLL TO DISCOVER</span>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Infinite scrolling ticker */}
+      <Marquee text="IOT • COMPUTER VISION • EMBEDDED SYSTEMS • AI • FULL STACK • REACT • PYTHON • OPENCV • ESP32 • " speed={22} />
+    </div>
   )
 }
 

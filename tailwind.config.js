@@ -7,27 +7,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#1E2328',
-        'bg-darkest': '#1E2328',
-        'bg-dark': '#2A3138',
-        'bg-medium': '#3C434C',
+        background: '#050508',
+        'bg-primary': '#050508',
+        'bg-secondary': '#0a0a12',
+        'bg-surface': '#111118',
+        'border-color': 'rgba(255, 255, 255, 0.07)',
         accent: {
-          primary: '#00B4FF',     /* Electric Blue */
-          secondary: '#FF8A00',   /* Warning Orange */
-          highlight: '#00D26A',   /* Signal Green */
+          primary: '#4ade80',     /* Electric Green */
+          cyan: '#38bdf8',        /* Cyan */
+          pink: '#f472b6',        /* Pink */
+          purple: '#8b5cf6',      /* Purple */
         },
         text: {
-          primary: '#F5F7FA',     /* Soft White */
-          secondary: '#C7CDD5',   /* Aluminum Gray */
+          primary: '#f0f0f8',     /* Soft White */
+          muted: '#6b7280',       /* Text Muted */
+          secondary: '#94a3b8',   /* Text Slate */
         }
       },
-      boxShadow: {
-        'skeuo-outer': '0 15px 30px rgba(0,0,0,0.5)',
-        'skeuo-inner': 'inset 0 1px 0 rgba(255,255,255,0.15)',
+      fontFamily: {
+        display: ['Syne', 'sans-serif'],
+        body: ['DM Sans', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
-      borderRadius: {
-        'skeuo-card': '8px',
-        'skeuo-board': '12px',
+      animation: {
+        'marquee': 'marquee 25s linear infinite',
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-100%)' },
+        }
       }
     },
   },
