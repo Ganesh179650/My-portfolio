@@ -1,10 +1,21 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import ThreeBackground from './ThreeBackground'
 import Marquee from './Marquee'
 
 const Hero = () => {
   const [scrollOpacity, setScrollOpacity] = useState(1)
+  const [isMobile, setIsMobile] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+
+  // Screen size detection for responsive adjustments
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,105 +27,221 @@ const Hero = () => {
         setScrollOpacity(0)
       }
     }
-
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const roles = ['IOT ENGINEER', 'COMPUTER VISION DEV', 'FULL STACK DEV']
+  const [roleIdx, setRoleIdx] = useState(0)
 
-
-  // Heading character split animation
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.3,
-      },
-    },
-  }
-
-  const wordVariants = {
-    hidden: { y: 100, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 1.2,
-        ease: [0.22, 1, 0.36, 1], // Expo-like easing
-      },
-    },
-  }
+  useEffect(() => {
+    const t = setInterval(() => setRoleIdx(i => (i + 1) % roles.length), 2200)
+    return () => clearInterval(t)
+  }, [])
 
   return (
-    <div className="relative bg-[#050508] overflow-hidden flex flex-col justify-between">
-      {/* 3D WebGL Canvas */}
-      <ThreeBackground />
+    <div className="relative bg-nb-black overflow-hidden min-h-screen flex flex-col justify-between">
 
-      {/* Hero Section Container */}
-      <section className="relative z-10 w-full min-h-[calc(100vh-60px)] flex flex-col justify-center items-center px-6 py-20 text-center">
-        {/* Subtle Tech Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }}
-          className="px-4 py-1.5 mb-6 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-[10px] md:text-xs font-mono tracking-widest text-[#38bdf8] uppercase"
-        >
+      {/* Grid background pattern */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(245,240,232,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(245,240,232,0.04) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
 
-        </motion.div>
+      {/* Yellow accent block – top left */}
+      <div
+        className="absolute top-0 left-0 w-48 h-48 bg-nb-yellow pointer-events-none"
+        style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}
+      />
+      {/* Pink accent block – bottom right */}
+      <div
+        className="absolute bottom-0 right-0 w-32 h-32 bg-nb-pink pointer-events-none"
+        style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}
+      />
 
-        {/* Heading Text */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col items-center select-none"
-        >
-          <div className="overflow-hidden mb-1 md:mb-2">
-            <motion.h1
-              variants={wordVariants}
-              className="text-5xl sm:text-7xl md:text-8xl lg:text-[8.5vw] font-display font-extrabold leading-[0.9] tracking-tighter text-white"
+      {/* Hero content */}
+      <section className="relative z-10 w-full flex-grow flex items-center px-8 md:px-16 pt-28 pb-16">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* Left Column: Text Content & Stats */}
+          <div className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
+            {/* Name heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="mb-4"
             >
-              PEDDIREDDY
-            </motion.h1>
-          </div>
-          <div className="overflow-hidden mb-8">
-            <motion.h1
-              variants={wordVariants}
-              className="text-5xl sm:text-7xl md:text-8xl lg:text-[8.5vw] font-display font-extrabold leading-[0.9] tracking-tighter bg-gradient-to-r from-accent-primary via-accent-cyan to-accent-pink bg-clip-text text-transparent"
+              <h1
+                className="font-display font-bold leading-[0.9] tracking-tight text-nb-white uppercase"
+                style={{ fontSize: 'clamp(3.5rem, 8.5vw, 7.5rem)' }}
+              >
+                GANESH
+              </h1>
+              <h1
+                className="font-display font-bold leading-[0.9] tracking-tight uppercase"
+                style={{
+                  fontSize: 'clamp(3.5rem, 8.5vw, 7.5rem)',
+                  color: 'transparent',
+                  WebkitTextStroke: '3px #f5f0e8',
+                }}
+              >
+                REDDY
+              </h1>
+            </motion.div>
+
+            {/* Animated role line */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="mb-8 flex items-center gap-4"
             >
-              GANESH REDDY
-            </motion.h1>
+              <div
+                className="w-10 h-1 bg-nb-yellow flex-shrink-0"
+                style={{ minWidth: 40 }}
+              />
+              <motion.span
+                key={roleIdx}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="font-mono font-bold text-nb-yellow tracking-widest text-sm md:text-base uppercase"
+              >
+                {roles[roleIdx]}
+              </motion.span>
+            </motion.div>
+
+            {/* Description + CTA row */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="flex flex-col md:flex-row gap-8 items-start md:items-end mb-10"
+            >
+              <p className="max-w-md text-nb-white/70 font-body text-sm md:text-base leading-relaxed border-l-4 border-nb-yellow pl-5">
+                Building intelligent systems that bridge the physical and digital
+                worlds — through IoT, AI, Embedded Systems, and modern web tech.
+              </p>
+            </motion.div>
+
+            {/* Stat badges - positioned responsively inside content column */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              className="flex gap-4 flex-wrap"
+            >
+              {[
+                { val: '2+', label: 'YRS EXP' },
+                { val: '10+', label: 'PROJECTS' },
+                { val: '15+', label: 'TECH STACK' },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="bg-nb-black border-3 border-nb-white flex gap-3 items-center px-4 py-2 nb-card"
+                  style={{ border: '3px solid #f5f0e8' }}
+                >
+                  <span className="font-mono font-bold text-nb-yellow text-lg leading-none">
+                    {s.val}
+                  </span>
+                  <span className="font-mono text-[9px] tracking-widest text-nb-white/60 uppercase">
+                    {s.label}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
           </div>
-        </motion.div>
 
-        {/* Description & Role */}
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.0, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl text-center space-y-4"
-        >
-          <h2 className="text-sm md:text-base font-mono font-semibold tracking-widest text-text-secondary">
-            IoT ENGINEER • COMPUTER VISION DEVELOPER • FULL STACK DEVELOPER
-          </h2>
-          <p className="text-text-secondary text-sm md:text-base leading-relaxed max-w-xl mx-auto">
-            Building intelligent systems that bridge the physical and digital worlds through IoT, AI, Embedded Systems, and Modern Web Technologies.
-          </p>
-        </motion.div>
+          {/* Right Column: Cyberpunk Portrait Frame with 3D Pop Out Effect */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end items-center order-1 lg:order-2 mt-8 lg:mt-0">
+            <div 
+              className="relative w-[280px] h-[340px] sm:w-[310px] sm:h-[370px] cursor-pointer group"
+              style={{ perspective: '1000px' }}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+            >
+              {/* 1. Background Card Frame */}
+              <motion.div
+                className="absolute inset-0 bg-nb-black"
+                style={{
+                  border: '4px solid #f5f0e8',
+                  transformStyle: 'preserve-3d',
+                }}
+                animate={isHovered ? {
+                  rotateX: 32,
+                  y: 24,
+                  z: -30,
+                  boxShadow: '16px 16px 0px #00D9FF',
+                } : {
+                  rotateX: 0,
+                  y: 0,
+                  z: 0,
+                  boxShadow: '12px 12px 0px #FFFF00',
+                }}
+                transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+              >
+                {/* Inner Frame */}
+                <div className="absolute top-2.5 left-2.5 right-2.5 bottom-2.5 border border-white/20 pointer-events-none z-10" />
 
-        {/* Scroll down Indicator */}
-        <div
-          className="absolute bottom-16 flex flex-col items-center gap-2 pointer-events-none transition-opacity duration-300"
-          style={{ opacity: scrollOpacity }}
-        >
-          <span className="text-[9px] font-mono tracking-widest text-text-muted">SCROLL TO DISCOVER</span>
+                {/* Scanline Overlay */}
+                <div className="absolute inset-0 pointer-events-none opacity-[0.08] bg-[linear-gradient(rgba(245,240,232,0.1)_50%,transparent_50%)] bg-[length:100%_4px] z-10" />
+
+                {/* Grid HUD Overlay */}
+                <div className="absolute top-4 left-4 font-mono text-[9px] text-[#00D9FF] uppercase tracking-widest select-none pointer-events-none z-10 opacity-70">
+                  SYS.STATUS: OPERATIONAL
+                </div>
+
+                {/* Corner HUD ticks */}
+                <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-[#FFFF00] z-10" />
+                <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-[#FFFF00] z-10" />
+                <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-[#FFFF00] z-10" />
+                <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-[#FFFF00] z-10" />
+              </motion.div>
+
+              {/* 2. Foreground Portrait Image popping out */}
+              <motion.div
+                className="absolute inset-2.5 z-20 overflow-hidden border border-white/10"
+                style={{ transformStyle: 'preserve-3d' }}
+                animate={isHovered ? {
+                  rotateX: -8,
+                  y: -42,
+                  z: 80,
+                  scale: 1.1,
+                  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 217, 255, 0.25)',
+                } : {
+                  rotateX: 0,
+                  y: 0,
+                  z: 0,
+                  scale: 1,
+                  boxShadow: 'none',
+                }}
+                transition={{ type: 'spring', stiffness: 200, damping: 14 }}
+              >
+                <img
+                  src="/gani_anime.jpg"
+                  alt="Peddireddy Ganesh Reddy"
+                  className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
+                  onError={(e) => {
+                    e.target.src = 'https://api.dicebear.com/7.x/identicon/svg?seed=Ganesh';
+                  }}
+                />
+              </motion.div>
+            </div>
+          </div>
+
         </div>
       </section>
 
-      {/* Infinite scrolling ticker */}
-      <Marquee text="IOT • COMPUTER VISION • EMBEDDED SYSTEMS • AI • FULL STACK • REACT • PYTHON • OPENCV • ESP32 • " speed={22} />
+      {/* Marquee ticker */}
+      <div className="w-full z-10">
+        <Marquee text="IOT • COMPUTER VISION • EMBEDDED SYSTEMS • AI • FULL STACK • REACT • PYTHON • OPENCV • ESP32 • " speed={22} />
+      </div>
     </div>
   )
 }

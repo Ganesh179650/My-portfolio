@@ -3,63 +3,75 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Mail, Phone, Github } from 'lucide-react'
 
-const Contact = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  })
+const contactDetails = [
+  {
+    icon: <Mail size={28} />,
+    label: 'EMAIL',
+    value: 'gr179650@gmail.com',
+    link: 'mailto:gr179650@gmail.com',
+    color: '#FFE600',
+  },
+  {
+    icon: <Phone size={28} />,
+    label: 'PHONE',
+    value: '+91 9949411053',
+    link: 'tel:+919949411053',
+    color: '#FF2D78',
+  },
+  {
+    icon: <Github size={28} />,
+    label: 'GITHUB',
+    value: 'github.com/Ganesh179650',
+    link: 'https://github.com/Ganesh179650',
+    color: '#00CFFF',
+  },
+]
 
-  const contactDetails = [
-    {
-      icon: <Mail size={24} />,
-      label: 'EMAIL ROUTE',
-      value: 'gr179650@gmail.com',
-      link: 'mailto:gr179650@gmail.com',
-      color: 'rgba(56, 189, 248, 0.25)', // Cyan glow
-      hoverBorder: 'group-hover:border-[#38bdf8]/30',
-      iconColor: 'text-[#38bdf8]'
-    },
-    {
-      icon: <Phone size={24} />,
-      label: 'PHONE PORTAL',
-      value: '+91 9949411053',
-      link: 'tel:+919949411053',
-      color: 'rgba(74, 222, 128, 0.25)', // Green glow
-      hoverBorder: 'group-hover:border-[#4ade80]/30',
-      iconColor: 'text-[#4ade80]'
-    },
-    {
-      icon: <Github size={24} />,
-      label: 'GITHUB CONSOLE',
-      value: 'github.com/Ganesh179650',
-      link: 'https://github.com/Ganesh179650',
-      color: 'rgba(244, 114, 182, 0.25)', // Pink glow
-      hoverBorder: 'group-hover:border-[#f472b6]/30',
-      iconColor: 'text-[#f472b6]'
-    },
-  ]
+const Contact = () => {
+  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.1 })
 
   return (
-    <section id="contact" ref={ref} className="relative py-32 px-6 bg-[#050508] border-t border-white/5 overflow-hidden">
-      {/* Background atmospheric blurs */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent-purple/3 blur-[140px] pointer-events-none" />
+    <section id="contact" ref={ref} className="relative py-32 px-8 md:px-16 bg-nb-black overflow-hidden">
+      {/* Top accent stripe */}
+      <div className="absolute top-0 left-0 right-0 h-2 bg-nb-purple" />
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        
-        {/* Large Statement Heading */}
-        <div className="overflow-hidden mb-16 select-none text-center">
-          <motion.h2
-            initial={{ y: 50, opacity: 0 }}
-            animate={inView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-[6.5vw] font-display font-extrabold leading-none tracking-tighter text-white uppercase"
-          >
-            LET'S <span className="bg-gradient-to-r from-accent-primary via-accent-cyan to-accent-pink bg-clip-text text-transparent">BUILD.</span>
-          </motion.h2>
-        </div>
+      <div className="max-w-7xl mx-auto relative z-10">
 
-        {/* 3-Column Direct Contact Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        {/* Label */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6"
+        >
+          <span className="nb-section-tag">07 — CONTACT</span>
+        </motion.div>
+
+        {/* Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          transition={{ duration: 0.7 }}
+          className="font-display font-bold uppercase leading-none mb-4"
+          style={{ fontSize: 'clamp(3rem, 11vw, 10rem)' }}
+        >
+          <span className="text-nb-white">LET'S</span>
+          <br />
+          <span style={{ color: 'transparent', WebkitTextStroke: '3px #FFE600' }}>BUILD.</span>
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="text-nb-white/50 font-mono text-sm max-w-md mb-16 border-l-4 border-nb-yellow pl-5"
+        >
+          Open to collaborations, freelance projects, and full-time opportunities.
+          Don't hesitate — I respond fast.
+        </motion.p>
+
+        {/* Contact cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {contactDetails.map((detail, idx) => (
             <motion.a
               key={idx}
@@ -68,36 +80,55 @@ const Contact = () => {
               rel={detail.link.startsWith('http') ? 'noopener noreferrer' : undefined}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: idx * 0.1, ease: 'easeOut' }}
-              whileHover={{ y: -6, scale: 1.02 }}
-              className={`glass-card p-8 border border-white/5 flex flex-col justify-between items-center text-center group relative overflow-hidden transition-all duration-300 hover:shadow-2xl`}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="bg-nb-black p-8 flex flex-col gap-5 group relative nb-hover-card"
               style={{
-                boxShadow: `0 15px 30px rgba(0, 0, 0, 0.4)`
+                border: `3px solid ${detail.color}`,
+                boxShadow: `6px 6px 0px ${detail.color}`,
+                transition: 'transform 0.15s, box-shadow 0.15s',
+                '--card-accent': detail.color,
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translate(-3px,-3px)'
+                e.currentTarget.style.boxShadow = `9px 9px 0px ${detail.color}`
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translate(0,0)'
+                e.currentTarget.style.boxShadow = `6px 6px 0px ${detail.color}`
               }}
             >
-              {/* Radial glow background on card hover */}
-              <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none blur-3xl"
-                style={{ backgroundColor: detail.color }}
-              />
-
-              {/* Icon Container */}
-              <div className={`p-4 bg-white/5 rounded-2xl ${detail.iconColor} border border-white/10 group-hover:scale-110 transition-transform duration-350 z-10`}>
+              {/* Icon block */}
+              <div className="p-4 w-fit" style={{ background: detail.color, color: '#0a0a0a' }}>
                 {detail.icon}
               </div>
 
-              {/* Label & Details */}
-              <div className="mt-8 space-y-2 z-10">
-                <span className="text-[9px] font-mono tracking-widest text-text-muted uppercase block">
+              {/* Label */}
+              <div>
+                <p className="font-mono font-bold text-[11px] tracking-widest uppercase mb-1" style={{ color: detail.color }}>
                   {detail.label}
-                </span>
-                <span className="text-base font-bold text-white tracking-wide group-hover:text-accent-primary transition-colors block break-all">
+                </p>
+                <p className="font-bold text-nb-white text-base break-all leading-snug">
                   {detail.value}
-                </span>
+                </p>
               </div>
 
-              {/* Gloss Sheen strip */}
-              <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/2 to-transparent pointer-events-none" />
+              {/* Arrow indicator */}
+              <div
+                className="mt-auto font-mono font-bold text-xl"
+                style={{ color: detail.color }}
+              >
+                →
+              </div>
+
+              {/* Corner accent */}
+              <div
+                className="absolute bottom-0 right-0 w-0 h-0"
+                style={{
+                  borderStyle: 'solid',
+                  borderWidth: '0 0 32px 32px',
+                  borderColor: `transparent transparent ${detail.color} transparent`,
+                }}
+              />
             </motion.a>
           ))}
         </div>

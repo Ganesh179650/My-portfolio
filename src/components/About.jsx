@@ -1,9 +1,8 @@
-import React, { useEffect, useState, useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import React, { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Cpu, Eye, Globe, Code, Zap } from 'lucide-react'
 
-// Counting number utility component
 const CountingNumber = ({ value, duration = 2.0 }) => {
   const [count, setCount] = useState(0)
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
@@ -13,222 +12,222 @@ const CountingNumber = ({ value, duration = 2.0 }) => {
     let start = 0
     const end = parseInt(value, 10)
     if (start === end) return
-
-    const totalMiliseconds = duration * 1000
-    const incrementTime = Math.abs(Math.floor(totalMiliseconds / end))
-
+    const totalMs = duration * 1000
+    const inc = Math.abs(Math.floor(totalMs / end))
     const timer = setInterval(() => {
       start += 1
       setCount(start)
-      if (start === end) {
-        clearInterval(timer)
-      }
-    }, incrementTime)
-
+      if (start === end) clearInterval(timer)
+    }, inc)
     return () => clearInterval(timer)
   }, [inView, value, duration])
 
   return <span ref={ref}>{count}</span>
 }
 
+const highlights = [
+  { icon: <Cpu size={20} />, title: 'IoT Engineering', color: '#FFE600', text: 'Sensors, ESP32, Arduino boards, real-time cloud data pipelines.' },
+  { icon: <Eye size={20} />, title: 'Computer Vision', color: '#FF2D78', text: 'Image processing, object tracking, deep learning with OpenCV.' },
+  { icon: <Code size={20} />, title: 'Embedded Systems', color: '#00CFFF', text: 'MCU firmwares, memory optimizations, hardware integrations.' },
+  { icon: <Globe size={20} />, title: 'Full Stack Dev', color: '#00FF94', text: 'React/Next.js UIs, Node.js REST APIs, MongoDB datastores.' },
+  { icon: <Zap size={20} />, title: 'AI Solutions', color: '#FF6B00', text: 'Neural systems that process real-world signals for predictive intelligence.' },
+]
+
+const stats = [
+  { value: '2', suffix: '+', label: 'Years Exp.' },
+  { value: '10', suffix: '+', label: 'Projects' },
+  { value: '15', suffix: '+', label: 'Technologies' },
+]
+
 const About = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  })
-
-  // Motion values for 3D card tilt effect
-  const cardRef = useRef(null)
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-
-  // Spring animations for smooth tilt follow-back
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [12, -12]), { damping: 25, stiffness: 200 })
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-12, 12]), { damping: 25, stiffness: 200 })
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const width = rect.width
-    const height = rect.height
-    const mouseX = e.clientX - rect.left - width / 2
-    const mouseY = e.clientY - rect.top - height / 2
-    x.set(mouseX / width)
-    y.set(mouseY / height)
-  }
-
-  const handleMouseLeave = () => {
-    x.set(0)
-    y.set(0)
-  }
-
-  const highlights = [
-    { icon: <Cpu size={18} />, title: 'IoT Engineering', text: 'Sensors networking, ESP32, Arduino boards, and real-time cloud data pipelines.' },
-    { icon: <Eye size={18} />, title: 'Computer Vision', text: 'Image processing, object tracking, and deep learning algorithms with OpenCV.' },
-    { icon: <Code size={18} />, title: 'Embedded Systems', text: 'Microcontroller firmwares, memory optimizations, and hardware integrations.' },
-    { icon: <Globe size={18} />, title: 'Full Stack Development', text: 'Responsive React/Next.js interfaces, Node.js RESTful APIs, and MongoDB datastores.' },
-    { icon: <Zap size={18} />, title: 'AI Solutions', text: 'Building neural systems that process real-world signals for predictive intelligence.' },
-  ]
-
-  const stats = [
-    { value: '3', suffix: '+', label: 'Years Experience' },
-    { value: '10', suffix: '+', label: 'Projects Completed' },
-    { value: '15', suffix: '+', label: 'Technologies Mastered' },
-  ]
+  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.1 })
 
   return (
-    <section id="about" ref={ref} className="relative py-28 px-6 bg-[#050508] border-t border-white/5 overflow-hidden">
-      {/* Decorative subtle ambient lights */}
-      <div className="absolute top-1/4 left-1/10 w-96 h-96 rounded-full bg-accent-purple/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 rounded-full bg-accent-cyan/5 blur-[120px] pointer-events-none" />
+    <section id="about" ref={ref} className="relative py-28 px-8 md:px-16 bg-nb-black overflow-hidden">
+      {/* Grid bg */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(245,240,232,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(245,240,232,0.03) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
 
-      <div className="max-w-6xl mx-auto relative z-10">
+      {/* Yellow accent stripe */}
+      <div className="absolute top-0 left-0 right-0 h-2 bg-nb-yellow" />
 
-        {/* Editorial Heading */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-          >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white mt-2 leading-none">
-              ABOUT ME
-            </h2>
-          </motion.div>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-            className="w-16 h-[2px] bg-accent-primary hidden md:block mb-4 origin-left"
-          />
-        </div>
+      <div className="max-w-7xl mx-auto relative z-10">
 
-        {/* Large Statement */}
+        {/* Section label */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="mb-20 max-w-4xl"
+          initial={{ opacity: 0, x: -30 }}
+          animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6"
         >
-          <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold leading-tight text-white/95">
-            "I BUILD INTELLIGENT SYSTEMS THAT <span className="bg-gradient-to-r from-accent-primary via-accent-cyan to-accent-pink bg-clip-text text-transparent">CONNECT THE PHYSICAL AND DIGITAL</span> WORLDS."
-          </h3>
+          <span className="nb-section-tag">02 — ABOUT ME</span>
         </motion.div>
 
-        {/* Two Column Grid */}
+        {/* Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="font-display font-bold text-nb-white uppercase mb-6 leading-none"
+          style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)' }}
+        >
+          WHO I
+          <br />
+          <span style={{ color: 'transparent', WebkitTextStroke: '3px #f5f0e8' }}>
+            AM.
+          </span>
+        </motion.h2>
+
+        {/* Pull-quote */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="font-mono font-bold text-nb-yellow text-base md:text-xl mb-16 border-l-4 border-nb-yellow pl-5 max-w-2xl"
+        >
+          "I BUILD INTELLIGENT SYSTEMS THAT CONNECT THE PHYSICAL AND DIGITAL WORLDS."
+        </motion.p>
+
+        {/* Two column grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-          {/* Left Column: Tilting Glassmorphic Stats/Profile Card */}
-          <div className="lg:col-span-5 flex justify-center">
+          {/* Left: Profile card */}
+          <div className="lg:col-span-4">
             <motion.div
-              ref={cardRef}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={handleMouseLeave}
-              style={{
-                rotateX,
-                rotateY,
-                perspective: 1000,
-                '--card-glow-color': 'rgba(74, 222, 128, 0.45)',
-                '--card-glow-bg': 'rgba(74, 222, 128, 0.05)',
-                '--card-glow-shadow': 'rgba(74, 222, 128, 0.25)',
-              }}
-              className="w-full max-w-[380px] p-8 rounded-2xl glass-card premium-pulse-card border border-white/5 relative overflow-hidden flex flex-col justify-between aspect-[3/4]"
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="relative bg-nb-black nb-hover-card"
+              style={{ border: '4px solid #f5f0e8', boxShadow: '10px 10px 0px #FFE600', '--card-accent': '#FFE600' }}
             >
-              {/* Card Sheen Reflection Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none" />
-
-              {/* Profile Image Frame */}
-              <div className="relative w-full aspect-square rounded-xl overflow-hidden border border-white/10 bg-[#0a0a12]/80 flex items-center justify-center p-3">
+              {/* Photo */}
+              <div className="relative w-full aspect-square overflow-hidden border-b-4 border-nb-white">
                 <img
                   src="/gani.jpg"
                   alt="Peddireddy Ganesh Reddy"
-                  className="w-full h-full object-cover rounded-lg"
+                  className="w-full h-full object-cover"
                   onError={(e) => {
-                    e.target.src = "https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Ganesh";
+                    e.target.src = 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Ganesh'
                   }}
                 />
               </div>
 
-              {/* Stats Indicators Inside Card */}
-              <div className="space-y-4 mt-6">
-                <h4 className="text-sm font-mono tracking-widest text-[#38bdf8] uppercase">CORE METADATA</h4>
-                <div className="flex justify-between items-center text-xs text-text-secondary border-b border-white/5 pb-2">
-                  <span>Name:</span>
-                  <span className="text-white font-semibold">Peddireddy Ganesh Reddy</span>
-                </div>
-                <div className="flex justify-between items-center text-xs text-text-secondary border-b border-white/5 pb-2">
-                  <span>Focus:</span>
-                  <span className="text-white font-semibold">IOT,Full-Stack,Linux(Debian)</span>
-                </div>
-                <div className="flex justify-between items-center text-xs text-text-secondary">
-                  <span>Status:</span>
-                  <span className="text-accent-primary font-semibold flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-primary animate-ping" />
-                    Available to Build
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right Column: Narrative + Experience Metrics */}
-          <div className="lg:col-span-7 space-y-12">
-
-            {/* Professional Summary Description */}
-            <div className="space-y-6 text-text-secondary text-sm md:text-base leading-relaxed">
-              <p>
-                Highly motivated Electronics and Communication Engineering student and Full-Stack Developer with hands-on experience in Artificial Intelligence, Machine Learning, IoT, Computer Vision, and Web Development.
-              </p>
-              <p>
-                Skilled in designing and developing innovative, real-world solutions using Python, Java, OpenCV, ESP32, Arduino, and modern web frameworks. I bridge the physical-digital divide by turning analog sensor signals into responsive digital workflows.
-              </p>
-            </div>
-
-            {/* Highlights Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-6">
-              {highlights.map((hl, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="p-5 rounded-xl bg-white/3 premium-pulse-card border border-white/5 flex gap-4 items-start"
-                  style={{
-                    '--card-glow-color': 'rgba(74, 222, 128, 0.45)',
-                    '--card-glow-bg': 'rgba(74, 222, 128, 0.05)',
-                    '--card-glow-shadow': 'rgba(74, 222, 128, 0.25)',
-                  }}
-                >
-                  <div className="p-2.5 bg-accent-primary/10 rounded-lg text-accent-primary flex-shrink-0">
-                    {hl.icon}
+              {/* Metadata rows */}
+              <div className="p-5">
+                <p className="font-mono text-[10px] font-bold tracking-widest text-nb-yellow uppercase mb-4">
+                  — CORE METADATA
+                </p>
+                {[
+                  { k: 'Name', v: 'Peddireddy Ganesh Reddy' },
+                  { k: 'Focus', v: 'IoT • Full-Stack • Linux' },
+                  { k: 'Status', v: '◉ AVAILABLE TO BUILD' },
+                ].map((row) => (
+                  <div
+                    key={row.k}
+                    className="flex justify-between items-center py-2 border-t-2 border-nb-white/15 text-xs font-mono"
+                  >
+                    <span className="text-nb-white/50 font-bold uppercase">{row.k}:</span>
+                    <span className={`font-bold ${row.k === 'Status' ? 'text-nb-green' : 'text-nb-white'}`}>
+                      {row.v}
+                    </span>
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white mb-1">{hl.title}</h4>
-                    <p className="text-xs text-text-secondary leading-relaxed">{hl.text}</p>
+                ))}
+              </div>
+
+              {/* Corner accent */}
+              <div className="nb-corner-accent" />
+            </motion.div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-3 mt-6">
+              {stats.map((stat, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: 0.5, delay: 0.3 + idx * 0.1 }}
+                  className="bg-nb-yellow p-4 text-nb-black"
+                  style={{ border: '3px solid #0a0a0a', boxShadow: '4px 4px 0 #0a0a0a' }}
+                >
+                  <div className="font-display font-bold text-2xl leading-none">
+                    <CountingNumber value={stat.value} />{stat.suffix}
+                  </div>
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider mt-1 opacity-70">
+                    {stat.label}
                   </div>
                 </motion.div>
               ))}
             </div>
+          </div>
 
-            {/* Incremental Stats Banner */}
-            <div className="grid grid-cols-3 gap-4 pt-8 border-t border-white/5 text-center sm:text-left">
-              {stats.map((stat, idx) => (
-                <div key={idx} className="space-y-1">
-                  <div className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-white">
-                    <CountingNumber value={stat.value} />
-                    <span className="text-accent-cyan">{stat.suffix}</span>
+          {/* Right: bio + highlights */}
+          <div className="lg:col-span-8 space-y-10">
+            {/* Bio */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="space-y-4 text-nb-white/70 text-sm md:text-base leading-relaxed"
+            >
+              <p>
+                Highly motivated Internet Of Things Engineering student and
+                Full-Stack Developer with hands-on experience in Artificial Intelligence,
+                Machine Learning, IoT, Computer Vision, and Web Development.
+              </p>
+              <p>
+                Skilled in designing and developing innovative, real-world solutions using
+                Python, Java, OpenCV, ESP32, Arduino, and modern web frameworks. I bridge
+                the physical-digital divide by turning analog sensor signals into
+                responsive digital workflows.
+              </p>
+            </motion.div>
+
+            {/* Highlights grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {highlights.map((hl, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: 0.5, delay: 0.4 + i * 0.08 }}
+                  className="bg-nb-black p-5 flex gap-4 items-start group nb-hover-card"
+                  style={{
+                    border: '3px solid #f5f0e8',
+                    boxShadow: `5px 5px 0px ${hl.color}`,
+                    transition: 'transform 0.15s, box-shadow 0.15s',
+                    '--card-accent': hl.color,
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translate(-2px,-2px)'
+                    e.currentTarget.style.boxShadow = `7px 7px 0px ${hl.color}`
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translate(0,0)'
+                    e.currentTarget.style.boxShadow = `5px 5px 0px ${hl.color}`
+                  }}
+                >
+                  <div
+                    className="p-2 flex-shrink-0"
+                    style={{ background: hl.color, color: '#0a0a0a' }}
+                  >
+                    {hl.icon}
                   </div>
-                  <div className="text-[10px] md:text-xs font-mono tracking-wider text-text-muted uppercase">
-                    {stat.label}
+                  <div>
+                    <h4 className="font-mono font-bold text-nb-white text-sm mb-1">{hl.title}</h4>
+                    <p className="text-nb-white/50 text-xs leading-relaxed">{hl.text}</p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
-
           </div>
 
         </div>
-
       </div>
     </section>
   )
